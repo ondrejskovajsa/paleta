@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paleta – barvy z fotky pro web</title>
+  <meta name="description" content="Nahrajte fotku a získejte z ní barevnou paletu pro web s kontrolou kontrastu a exportem do CSS proměnných. Vše běží jen ve vašem prohlížeči.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="https://ondrejskovajsa.cz/">← ondrejskovajsa.cz</a>
+    <h1>Paleta</h1>
+    <p class="lead">Nahrajte fotku a dostanete z ní barvy pro web: s kontrolou kontrastu a exportem do CSS. Fotka nikam neodchází, vše se počítá ve vašem prohlížeči.</p>
+  </header>
+
+  <main class="app">
+    <section class="left">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/*" hidden>
+        <canvas id="photo" aria-label="Nahraná fotka"></canvas>
+        <span class="drop-hint" id="dropHint">
+          <strong>Přetáhněte sem fotku</strong>
+          <span>nebo klikněte, případně vložte Ctrl+V</span>
+        </span>
+      </label>
+      <div class="row">
+        <button class="btn ghost" id="demo" type="button">Zkusit ukázku</button>
+        <button class="btn ghost" id="another" type="button">Nahrát jinou fotku</button>
+        <label class="field">Počet barev
+          <input type="range" id="count" min="3" max="10" value="6">
+          <output id="countOut">6</output>
+        </label>
+      </div>
+      <p class="tip" id="tip">Tip: kliknutím do fotky vyberete barvu ručně. Nahradí vybraný vzorek.</p>
+    </section>
+
+    <section class="right">
+      <div class="swatches" id="swatches" aria-live="polite"></div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Role barev</h2>
+          <div class="seg" role="group" aria-label="Motiv">
+            <button type="button" data-theme="dark" class="on">Tmavý</button>
+            <button type="button" data-theme="light">Světlý</button>
+          </div>
+        </div>
+        <div class="roles" id="roles"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Náhled</h2>
+        <div class="preview" id="preview">
+          <div class="pv-nav"><span class="pv-logo">Studio</span><span>Služby</span><span>Práce</span><span>Kontakt</span></div>
+          <div class="pv-body">
+            <p class="pv-kicker">Nový projekt</p>
+            <h3 class="pv-title">Barvy, které ladí s vaší fotkou</h3>
+            <p class="pv-text">Takhle bude vypadat text na pozadí. Kontrast je spočítaný podle WCAG, aby se dal pohodlně číst.</p>
+            <div class="pv-actions"><span class="pv-btn">Hlavní tlačítko</span><span class="pv-btn2">Vedlejší</span></div>
+            <div class="pv-card"><span class="pv-dot"></span>Karta na ploše povrchu</div>
+          </div>
+        </div>
+        <div class="checks" id="checks"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Export</h2>
+          <div class="seg" role="group" aria-label="Formát">
+            <button type="button" data-fmt="css" class="on">CSS</button>
+            <button type="button" data-fmt="scss">SCSS</button>
+            <button type="button" data-fmt="tailwind">Tailwind</button>
+            <button type="button" data-fmt="json">JSON</button>
+          </div>
+        </div>
+        <pre class="code" id="code"></pre>
+        <div class="row">
+          <button class="btn" id="copy" type="button">Kopírovat</button>
+          <button class="btn ghost" id="download" type="button">Stáhnout soubor</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Ondřej Skovajsa · <a href="https://github.com/ondrejskovajsa/paleta">zdrojový kód</a></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
