@@ -3,14 +3,112 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paleta – barvy z fotky pro web</title>
+  <title>Barvy z fotky – generátor barevné palety pro web | Paleta</title>
   <meta name="description" content="Nahrajte fotku a získejte z ní barevnou paletu pro web s kontrolou kontrastu a exportem do CSS proměnných. Vše běží jen ve vašem prohlížeči.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Ondřej Skovajsa">
+  <link rel="canonical" href="https://paleta.ondrejskovajsa.cz/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:site_name" content="Ondřej Skovajsa">
+  <meta property="og:url" content="https://paleta.ondrejskovajsa.cz/">
+  <meta property="og:title" content="Paleta – barvy z fotky pro web">
+  <meta property="og:description" content="Nahrajte fotku a získejte barevnou paletu s kontrolou kontrastu a exportem do CSS, SCSS, Tailwindu a JSON.">
+  <meta property="og:image" content="https://paleta.ondrejskovajsa.cz/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0b0b0c">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://paleta.ondrejskovajsa.cz/#app",
+      "name": "Paleta",
+      "url": "https://paleta.ondrejskovajsa.cz/",
+      "description": "Nahrajte fotku a získejte z ní barevnou paletu pro web s kontrolou kontrastu a exportem do CSS proměnných. Vše běží jen ve vašem prohlížeči.",
+      "inLanguage": "cs",
+      "image": "https://paleta.ondrejskovajsa.cz/og.png",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ondrejskovajsa.cz/#ja",
+        "name": "Ondřej Skovajsa",
+        "url": "https://ondrejskovajsa.cz/"
+      },
+      "isAccessibleForFree": true,
+      "featureList": [
+        "Barevná paleta z fotky",
+        "Role barev pro web (pozadí, text, akcent)",
+        "Kontrola kontrastu podle WCAG",
+        "Export do CSS, SCSS, Tailwindu a JSON",
+        "Ruční výběr barvy kliknutím do fotky"
+      ],
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Web, Windows, macOS, Android, iOS",
+      "browserRequirements": "Moderní prohlížeč (Chrome, Edge, Firefox, Safari)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CZK"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://paleta.ondrejskovajsa.cz/#faq",
+      "inLanguage": "cs",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Jak získám barvy z fotky?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fotku přetáhněte do okna, klikněte a vyberte ji, nebo ji vložte přes Ctrl+V. Paleta hlavních barev se spočítá sama a každou barvu můžete zkopírovat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "K čemu je kontrola kontrastu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ukáže, jestli je text dobře čitelný na zvoleném pozadí podle pravidel přístupnosti WCAG. Hodí se při návrhu webu, aby text nebyl příliš světlý nebo tmavý."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do jakých formátů můžu paletu exportovat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Do CSS proměnných, SCSS, konfigurace Tailwindu nebo JSON, takže ji rovnou vložíte do projektu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Můžu vybrat konkrétní barvu z fotky ručně?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ano, stačí kliknout do fotky na místo, jehož barvu chcete."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Nahrává se moje fotka někam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ne. Všechno se počítá přímo ve vašem prohlížeči a fotka počítač ani telefon neopustí."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <header class="top">
@@ -88,7 +186,31 @@
     </section>
   </main>
 
-  <footer class="foot">Ondřej Skovajsa · <a href="https://github.com/ondrejskovajsa/paleta">zdrojový kód</a></footer>
+  <section class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Časté otázky</h2>
+      <details>
+        <summary>Jak získám barvy z fotky?</summary>
+        <p>Fotku přetáhněte do okna, klikněte a vyberte ji, nebo ji vložte přes Ctrl+V. Paleta hlavních barev se spočítá sama a každou barvu můžete zkopírovat.</p>
+      </details>
+      <details>
+        <summary>K čemu je kontrola kontrastu?</summary>
+        <p>Ukáže, jestli je text dobře čitelný na zvoleném pozadí podle pravidel přístupnosti WCAG. Hodí se při návrhu webu, aby text nebyl příliš světlý nebo tmavý.</p>
+      </details>
+      <details>
+        <summary>Do jakých formátů můžu paletu exportovat?</summary>
+        <p>Do CSS proměnných, SCSS, konfigurace Tailwindu nebo JSON, takže ji rovnou vložíte do projektu.</p>
+      </details>
+      <details>
+        <summary>Můžu vybrat konkrétní barvu z fotky ručně?</summary>
+        <p>Ano, stačí kliknout do fotky na místo, jehož barvu chcete.</p>
+      </details>
+      <details>
+        <summary>Nahrává se moje fotka někam?</summary>
+        <p>Ne. Všechno se počítá přímo ve vašem prohlížeči a fotka počítač ani telefon neopustí.</p>
+      </details>
+  </section>
+
+  <footer class="foot"><a href="https://ondrejskovajsa.cz/">Ondřej Skovajsa</a> · <a href="https://github.com/ondrejskovajsa/paleta">zdrojový kód</a></footer>
   <div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
 </body>

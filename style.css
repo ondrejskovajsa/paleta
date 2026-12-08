@@ -105,3 +105,14 @@ button:focus-visible, .drop:focus-within { outline: 2px solid var(--accent); out
 .foot { max-width: 1240px; margin: 0 auto; padding: 24px; color: var(--muted); font-size: 13px; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: #f4f4f5; color: #0b0b0c; font: 500 14px var(--sans); padding: 10px 16px; border-radius: 10px; pointer-events: none; transition: opacity .2s, transform .2s; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* Časté otázky (i pro vyhledávače) */
+.faq { box-sizing: border-box; width: 100%; max-width: 1240px; padding: 0 24px; margin: 64px auto 0; }
+.faq h2 { font-size: 22px; letter-spacing: -.02em; margin: 0 0 14px; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-of-type { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; padding: 16px 28px 16px 0; font-weight: 500; list-style: none; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 50%; translate: 0 -50%; color: var(--accent); font-size: 20px; transition: rotate .2s ease; }
+.faq details[open] summary::after { rotate: 45deg; }
+.faq details p { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; line-height: 1.6; max-width: 70ch; }
