@@ -213,7 +213,7 @@ function renderRoles(R) {
 }
 function exportText(R) {
   const P = state.palette;
-  if (!P.length) return "/* Nejdřív nahrajte fotku */";
+  if (!P.length) return (window.T || ((c) => c))("/* Nejdřív nahrajte fotku */", "/* Upload a photo first */");
   const names = { bg: "bg", surface: "surface", text: "text", muted: "text-muted", accent: "accent", accent2: "accent-2", onAccent: "on-accent" };
   const roles = Object.entries(names).filter(([k]) => R[k]).map(([k, n]) => [n, hex(R[k].rgb)]);
   const pal = P.map((c, i) => [`palette-${i + 1}`, hex(c.rgb)]);
